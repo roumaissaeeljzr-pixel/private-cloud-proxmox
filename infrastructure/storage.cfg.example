@@ -1,0 +1,21 @@
+dir: local
+	path /var/lib/vz
+	content import,vztmpl,backup,iso
+
+lvmthin: local-lvm
+	thinpool data
+	vgname pve
+	content rootdir,images
+
+lvmthin: cloud-storage
+	thinpool cloud-storage
+	vgname cloud-storage
+	content rootdir,images
+	nodes proxmox
+
+dir: import-storage
+	path /mnt/pve/import-storage
+	content vztmpl,snippets,iso,rootdir,images,backup
+	is_mountpoint 1
+	nodes proxmox
+
