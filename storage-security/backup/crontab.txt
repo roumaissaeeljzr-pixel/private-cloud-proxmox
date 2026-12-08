@@ -1,0 +1,2 @@
+# Daily Samba backup at 23:00
+0 23 * * * /usr/local/sbin/backup-samba.sh
